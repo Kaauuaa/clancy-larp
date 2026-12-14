@@ -1,4 +1,4 @@
-# supporters of Clancy, by amount; updated 2026-12-14T20:31Z
+# supporters of Clancy, by amount; updated 2026-12-14T21:38Z
 10000	Lucas Rezende	
 10000	Matheus Braz	
 5514	cjzin_do_082	vamooo
@@ -36,6 +36,7 @@
 500	Wallysson Santos	
 315	alanpontocom	Jogando mt esse final de semana graças a sua build! só poss…
 315	Josué dos Santos Fer	Vc é o cara
+308	aleksparrow	Mano, vc é foda demais! TMJ
 210	Dione	Sou muito fã de gta quero agradecer pelo port foi o melhor…
 150	Bruno Etges	
 74	Iury Lima	
