@@ -1,6 +1,7 @@
-# supporters of Clancy, by amount; updated 2026-12-14T17:13Z
+# supporters of Clancy, by amount; updated 2026-12-14T19:52Z
 10000	Lucas Rezende	
 10000	Matheus Braz	
+5514	cjzin_do_082	vamooo
 5250	itsallonthedata	TMJ
 5000	Jeferson Amaral	
 5000	Marcos Nogueira	
