@@ -1,4 +1,4 @@
-# supporters of Clancy, by amount; updated 2026-12-15T16:10Z
+# supporters of Clancy, by amount; updated 2026-12-15T17:24Z
 10000	Lucas Rezende	
 10000	Matheus Braz	
 5514	cjzin_do_082	vamooo
@@ -32,6 +32,7 @@
 1000	Urroplei	
 788	brunesk	
 729	Seba Afonso	O goat dos goats
+630	Gui	Se a Rockstar nao trabalha, a gente trabalha. Vai Brasil, p…
 525	bagrieltinti	A melhor versao do game
 525	Daniel	um cafezinho
 525	heavyrock	tmj
