@@ -1,4 +1,4 @@
-# Builds clancy.exe v1.9.4 with the CLANCY_RT_MISS change (mod "sem ray tracing").
+# Builds clancy.exe v1.9.8 with the CLANCY_RT_MISS change (mod "sem ray tracing").
 # Put this file in .github/workflows/ of a fork of ka1qux/clancy-larp, together with
 # clancy-rt-miss.patch at the repository root, then run it from the Actions tab.
 name: build-clancy-rt-miss
@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v1.9.4
+          ref: v1.9.8
           path: src
       - uses: actions/checkout@v4
         with:
