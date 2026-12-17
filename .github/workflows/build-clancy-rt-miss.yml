@@ -1,0 +1,29 @@
+# Builds clancy.exe v1.9.4 with the CLANCY_RT_MISS change (mod "sem ray tracing").
+# Put this file in .github/workflows/ of a fork of ka1qux/clancy-larp, together with
+# clancy-rt-miss.patch at the repository root, then run it from the Actions tab.
+name: build-clancy-rt-miss
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v1.9.4
+          path: src
+      - uses: actions/checkout@v4
+        with:
+          path: patch
+          sparse-checkout: clancy-rt-miss.patch
+          sparse-checkout-cone-mode: false
+      - name: Apply the patch
+        working-directory: src
+        run: git apply ../patch/clancy-rt-miss.patch
+      - name: Build
+        working-directory: src
+        run: cargo build --release -p clancy
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clancy-rt-miss
+          path: src/target/release/clancy.exe
