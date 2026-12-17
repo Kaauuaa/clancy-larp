@@ -1,4 +1,4 @@
-# supporters of Clancy, by amount; updated 2026-12-17T15:14Z
+# supporters of Clancy, by amount; updated 2026-12-17T16:11Z
 27329	Gilberto Tomás	
 14700	mjkenjoyer	tá salvando nós com pc de pobre <3
 10000	Lucas Rezende	
@@ -22,6 +22,7 @@
 2100	hittero	TU É UM DEUS
 2100	Igor Iglesias	Parabens pelo trabalho irmao, qualidade demais
 2100	Leo Campos	Gracias por esta version, es increible estoy jugando en una…
+2100	Leozero	
 2100	lisbiel	Pra ajudar a pagar o Claude paizão, otimiza aí pra 6GB de V…
 2100	Maylin	Vim do seu launcher clancy, muito obrigado pelo seu projeto…
 2100	ZORINTKS	obrigado, graças ao seu port, eu com um pc modesto to jogan…
