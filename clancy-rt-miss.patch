@@ -1,32 +1,32 @@
 diff --git a/crates/clancy-gpu/src/draw.rs b/crates/clancy-gpu/src/draw.rs
-index e003326..5ac5db5 100644
+index 78c4f92..39bf9cd 100644
 --- a/crates/clancy-gpu/src/draw.rs
 +++ b/crates/clancy-gpu/src/draw.rs
-@@ -4123,6 +4123,16 @@ impl State {
-                         let title = plan.structure_user[k as usize]
+@@ -4149,6 +4149,16 @@ impl State {
                              .and_then(|(slot, dword)| self.structure_view_address(compute, slot, dword));
-                         let Some((gpu, array)) = crate::rt::structure(list, title, &stage.shader.hash, k) else {
+                         let (gpu, array) = match crate::rt::structure(list, title, &stage.shader.hash, k) {
+                             Ok(found) => found,
 +                            // `CLANCY_RT_MISS=1` (mod "sem ray tracing", DXR tier 1.0 cards): with no
 +                            // host structure, a replaced program still runs. Its replacement is
 +                            // the never-hit form, which declares no structure, so the view is
 +                            // bound to nothing and never read; the translation's own form (a
 +                            // replacement the host refused) is still dropped.
-+                            if t.replaced && crate::rt::miss_fallback() {
++                            Err(_) if t.replaced && crate::rt::miss_fallback() => {
 +                                // SAFETY: an open list; a null root view the program does not read.
 +                                unsafe { self.sent.set(list, compute, param, Arg::Srv, 0) };
 +                                continue;
 +                            }
-                             return false;
-                         };
-                         // (its instance array, from the same look-up, for `u<SLOT_INSTANCES + k>`)
+                             Err(why) => {
+                                 self.drop_clear(list, stage, compute, why);
+                                 return false;
 diff --git a/crates/clancy-gpu/src/rt.rs b/crates/clancy-gpu/src/rt.rs
-index 287e821..1542f3c 100644
+index 7365a1b..ba64627 100644
 --- a/crates/clancy-gpu/src/rt.rs
 +++ b/crates/clancy-gpu/src/rt.rs
-@@ -2715,6 +2715,23 @@ pub(crate) fn walks_bound(hash: &str) {
+@@ -2889,6 +2889,23 @@ pub(crate) fn walks_bound(hash: &str) {
  /// nor replaced, whose walks read title memory where nothing
  /// builds a structure. The first of each program is said once; diagnostics builds count the
- /// dispatches by program for the report. False: the dispatch is dropped ([`skip_unbuilt`]).
+ /// dispatches by program for the report. `Err`: the dispatch is dropped ([`skip_unbuilt`]).
 +/// `CLANCY_RT_MISS=1` (mod "sem ray tracing", for DXR tier 1.0 cards): a replaced program
 +/// bound to a structure view runs with that view null when the host side has no structure,
 +/// instead of its dispatch being dropped. Only for replacements that never trace (every ray
@@ -44,6 +44,6 @@ index 287e821..1542f3c 100644
 +    })
 +}
 +
- pub(crate) fn walks_unbuilt(hash: &str) -> bool {
+ pub(crate) fn walks_unbuilt(hash: &str) -> Result<(), Dropped> {
      if skip_unbuilt() {
          said_skipped(hash, "its walks of the console's structures, which nothing builds");
